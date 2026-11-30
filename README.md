@@ -2,8 +2,6 @@
 
 My personal website, live at **[simonerosso.com](https://simonerosso.com)**. It's where I share who I am, where I've worked, the projects I've built, and the occasional blog post.
 
-It's a small, fast, fully static site: every page is prerendered at build time and served as plain HTML by nginx, from a Docker container on my home server, exposed to the internet through a Cloudflare Tunnel.
-
 > **Feel free to take inspiration!** If you like the layout, the structure, the animations or the self-hosting setup, borrow the ideas for your own portfolio. If you reuse the code itself, please respect the [license](#license) — and please don't reuse my personal content (texts, work history, logos).
 
 ## Pages
