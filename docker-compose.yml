@@ -4,9 +4,8 @@ services:
     image: portfolio:latest
     container_name: portfolio
     restart: unless-stopped
-    ports:
-      # Local-only, for checking the site from the server itself. Public traffic arrives through the tunnel.
-      - "127.0.0.1:8080:80"
+    # No host port: cloudflared reaches nginx over the Compose network (http://portfolio:80),
+    # so nothing on the server can clash with it and nothing is exposed on the LAN.
 
   cloudflared:
     image: cloudflare/cloudflared:latest

@@ -1,6 +1,6 @@
 # Deploying on the home server (Debian + Docker)
 
-The site is a static export: the Docker image builds it with Node, then serves the files with nginx. A `cloudflared` container connects outward to Cloudflare, which handles HTTPS for `simonerosso.com` — no router ports are opened. The site is also reachable locally on the server at `127.0.0.1:8080` for checks.
+The site is a static export: the Docker image builds it with Node, then serves the files with nginx. A `cloudflared` container connects outward to Cloudflare, which handles HTTPS for `simonerosso.com` — no router ports are opened. The site container publishes no host ports, so it can't clash with other services on the server.
 
 ```text
 visitor ──HTTPS──▶ Cloudflare ◀──tunnel (outbound)── cloudflared ──HTTP──▶ portfolio (nginx :80)
@@ -36,8 +36,9 @@ git clone <repo-url> ~/portfolio
 cd ~/portfolio
 echo "TUNNEL_TOKEN=<paste token>" > .env && chmod 600 .env
 docker compose up -d --build
-curl -I http://127.0.0.1:8080          # expect HTTP/1.1 200 OK
-docker compose logs cloudflared       # expect "Registered tunnel connection"
+docker compose ps                                  # portfolio should show (healthy)
+docker compose exec portfolio wget -q --spider http://127.0.0.1/ && echo OK   # expect OK
+docker compose logs cloudflared                    # expect "Registered tunnel connection"
 ```
 
 Then open <https://simonerosso.com>. The tunnel shows as **Healthy** in the dashboard.
@@ -49,3 +50,14 @@ cd ~/portfolio && git pull && docker compose up -d --build && docker image prune
 ```
 
 `SITE_URL` in `src/lib/seo.tsx` must match the public domain — the sitemap, canonical links and Open Graph URLs are built from it.
+
+## Troubleshooting
+
+**`Bind for 0.0.0.0:<port> failed: port is already allocated`**: another container or service holds that port. This compose file publishes no host ports, so the error means an older compose file or a separate `docker run -p` is in play. Find what holds the port:
+
+```sh
+docker ps --filter "publish=8080"     # a container?
+sudo ss -ltnp 'sport = :8080'         # or a host process?
+```
+
+Stop the leftover (`docker rm -f <name>`), then `git pull` and `docker compose up -d --build` again.
