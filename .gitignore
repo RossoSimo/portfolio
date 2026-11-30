@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal documents (contain private contact info)
+*.pdf
+
+# local planning docs (not for the public repo)
+/docs/superpowers/

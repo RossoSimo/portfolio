@@ -1,0 +1,10 @@
+## Overview
+
+A desktop application for running a restaurant: taking orders, tracking their preparation and dispatching deliveries. It's built to support online ordering in the future.
+
+## How it works
+
+- **Desktop app:** React inside Electron, so it runs as a native app on the restaurant's machines.
+- **Backend:** an Express server with Prisma as the ORM.
+- **Real-time updates:** orders and their status are pushed over **WebSockets**, so every screen (counter, kitchen, delivery) stays in sync without refreshing.
+- **Delivery dispatch:** an integrated map shows where deliveries are going and helps assign them.

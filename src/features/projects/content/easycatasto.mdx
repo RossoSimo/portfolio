@@ -1,0 +1,16 @@
+## The problem
+
+Real-estate agents in Italy spend hours collecting cadastral data: maps, owner information and property records spread across public services. Before Easycatasto, this research took **3–4 hours of manual work** per property.
+
+## What I built
+
+I'm the primary developer of the platform, which is now used by **~200 real-estate agents**. The same workflows complete in seconds.
+
+- **Backend:** Python and Django on top of PostgreSQL.
+- **Data collection:** automated scrapers that retrieve cadastral maps, property-owner information and related data. They run as background jobs on **Celery** with **Redis** as the broker, so slow external services never block the web app.
+- **Infrastructure:** deployed on **AWS**. The Django application and the Celery workers run on dedicated EC2 instances so heavy scraping can't affect response times. PostgreSQL lives on RDS, and invoices, logs and images are stored on S3.
+- **Delivery:** Django, Celery and Redis are containerized with **Docker**, with automated CI/CD deployments.
+
+## What I learned
+
+Owning a product end to end, from data model to production infrastructure, taught me to design for failure: external sources go down, jobs get retried, and the app must keep working while they do.

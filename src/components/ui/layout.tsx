@@ -2,13 +2,13 @@ import type { HTMLAttributes } from "react";
 
 import { cn } from "@/lib/cn";
 
-export interface SectionProps extends HTMLAttributes<HTMLElement> {}
+export type SectionProps = HTMLAttributes<HTMLElement>;
 
 export function Section({ className, ...props }: SectionProps) {
   return <section className={cn("w-full", className)} {...props} />;
 }
 
-export interface SurfaceProps extends HTMLAttributes<HTMLDivElement> {}
+export type SurfaceProps = HTMLAttributes<HTMLDivElement>;
 
 export function Surface({ className, ...props }: SurfaceProps) {
   return (
@@ -22,7 +22,7 @@ export function Surface({ className, ...props }: SurfaceProps) {
   );
 }
 
-export interface PagePanelProps extends HTMLAttributes<HTMLDivElement> {}
+export type PagePanelProps = HTMLAttributes<HTMLDivElement>;
 
 export function PagePanel({ className, ...props }: PagePanelProps) {
   return (

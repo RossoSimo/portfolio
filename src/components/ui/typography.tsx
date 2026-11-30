@@ -77,7 +77,7 @@ export function Text({
   );
 }
 
-export interface EyebrowProps extends HTMLAttributes<HTMLParagraphElement> {}
+export type EyebrowProps = HTMLAttributes<HTMLParagraphElement>;
 
 export function Eyebrow({ className, ...props }: EyebrowProps) {
   return (
