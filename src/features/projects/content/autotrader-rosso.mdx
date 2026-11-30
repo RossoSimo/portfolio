@@ -1,0 +1,13 @@
+**Live dashboard:** [autotrader.simonerosso.com](https://autotrader.simonerosso.com) · **Code:** [github.com/RossoSimo/autotrader-rosso](https://github.com/RossoSimo/autotrader-rosso)
+
+> An ongoing experiment, with paper trading only. It uses fake money and is not financial advice.
+
+AutoTrader Rosso runs four times a day on my home server with nobody watching. Each run reads a brokerage account (Alpaca), asks Claude for a decision, places orders, and reports to me on Telegram. The goal isn't profit. It's to build an AI agent that is safe to leave alone: it never repeats an order and always reports honestly what it did and what broke.
+
+## Highlights
+
+- **The model proposes, the code disposes.** Every order Claude suggests goes through a "cage", a pure, tested function that enforces a fixed set of tickers, position limits, 1% risk per trade, a daily loss limit, and no shorts or leverage.
+- **Duplicate-proof orders.** Each order gets an id built from the run, the ticker and the side, so relaunching a run can't place the same order twice.
+- **Crash recovery.** Before each order is sent, the run writes it into a lock file. If a run dies halfway, the next run checks with the broker which orders actually went out and alerts me.
+- **Stateless runs.** Each run is a fresh process. It rebuilds its context from the broker, which holds the truth about the money, and a plain-English handoff note from the previous run, which says what it intended.
+- **Stops held at the broker.** Each stop is sized from the ticker's volatility (ATR) and fires even when the bot isn't running.

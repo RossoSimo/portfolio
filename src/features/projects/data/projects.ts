@@ -18,7 +18,14 @@ export const projects: Project[] = [
         title: "Easycatasto",
         summary: "A production prop-tech platform that turns 3–4 hours of manual cadastral research into a task that takes seconds, used by ~200 real-estate agents.",
         period: "2024 - Present",
-        technologies: ["Python", "Django", "PostgreSQL", "Celery", "Redis", "AWS", "Docker"],
+        technologies: ["Python", "Django", "PostgreSQL", "Celery", "Redis", "AWS", "Docker", "CI/CD"],
+    },
+    {
+        slug: "autotrader-rosso",
+        title: "Autotrader Rosso",
+        summary: "An unattended paper-trading bot where Claude proposes trades and tested code decides what actually happens.",
+        period: "Personal project",
+        technologies: ["Finance", "AI Agents", "TypeScript", "Claude", "CI/CD"],
     },
     {
         slug: "restaurant-pos",
